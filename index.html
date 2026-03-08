@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hộp Quà 8/3 - Từ [Tên bạn]</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scene">
+    <div class="gift-box" id="giftBox">
+      <div class="box-lid">
+        <div class="ribbon"></div>
+      </div>
+      <div class="box-body">
+        <div class="ribbon"></div>
+      </div>
+      <div class="message">
+        CHÚC MỪNG 8/3!<br>
+        [Tên người nhận] luôn xinh đẹp, mạnh mẽ<br>và được yêu thương thật nhiều ❤️<br>
+        Từ [Tên bạn]
+      </div>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0015, #1a0000);
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scene {
+  perspective: 1200px;
+  width: 300px;
+  height: 300px;
+  position: relative;
+}
+
+.gift-box {
+  width: 220px;
+  height: 180px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-15deg) rotateY(30deg);
+  cursor: pointer;
+  transition: transform 0.6s;
+}
+
+.gift-box:hover {
+  transform: rotateX(-20deg) rotateY(40deg) scale(1.05);
+}
+
+.box-body {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background: linear-gradient(#c8102e, #8b0000);
+  border: 4px solid #000;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+}
+
+.box-lid {
+  position: absolute;
+  width: 240px;
+  height: 100px;
+  background: #000;
+  top: -100px;
+  left: -10px;
+  transform-origin: bottom center;
+  transition: transform 1.2s ease-in-out;
+  border: 4px solid #c8102e;
+  border-bottom: none;
+  box-shadow: 0 -10px 30px rgba(200,16,46,0.5);
+}
+
+.ribbon {
+  position: absolute;
+  width: 100%;
+  height: 40px;
+  background: #ffd700;
+  top: 40%;
+  transform: translateY(-50%);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: '';
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: #ffd700;
+  top: -10px;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+.ribbon::before { left: -30px; }
+.ribbon::after  { right: -30px; }
+
+.message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(20px);
+  font-size: 2rem;
+  color: #ffd700;
+  text-shadow: 0 0 20px #ff0000;
+  opacity: 0;
+  transition: opacity 1s 0.8s, transform 1s 0.8s;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.open .box-lid {
+  transform: rotateX(110deg);
+}
+
+.open .message {
+  opacity: 1;
+  transform: translate(-50%, -120%) translateZ(60px) rotateX(0deg);
+}
+
+.hearts {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 2.5rem;
+  color: #ff0000;
+  opacity: 0;
+  animation: float-up 6s linear forwards;
+  text-shadow: 0 0 10px #ff0000;
+}
+
+@keyframes float-up {0}
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  20%  { opacity: 1; }
+  100% { transform: translateY(-400px) rotate(720deg); opacity: 0; }
+const box = document.getElementById('giftBox');
+const heartsContainer = document.getElementById('hearts');
+
+box.addEventListener('click', () => {
+  box.classList.toggle('open');
+  
+  if (box.classList.contains('open')) {
+    launchHearts();
+  }
+});
+
+function launchHearts() {
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart-float';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.bottom = '0';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heartsContainer.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 7000);
+    }, i * 150);
+  }
+}
+
+// Tự động rung nhẹ hộp khi chưa mở (mỗi 3 giây)
+setInterval(() => {
+  if (!box.classList.contains('open')) {
+    box.style.transform = 'rotateX(-15deg) rotateY(30deg) translateY(-10px)';
+    setTimeout(() => {
+      box.style.transform = 'rotateX(-15deg) rotateY(30deg) translateY(0)';
+    }, 400);
+  }
+}, 3000);
+    
